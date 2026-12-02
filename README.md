@@ -1,41 +1,33 @@
-# Harshavardhan Talakanti: 3D portfolio world
+# Harshavardhan Talakanti: portfolio
 
-An explorable 3D portfolio built with plain HTML, CSS and JavaScript plus [Three.js](https://threejs.org) (pinned r160, vendored in `vendor/`). No build step, no trackers, no external 3D models or audio files. GitHub Pages serves the files as they are.
+A calm, readable portfolio built with plain HTML, CSS and JavaScript, plus [Three.js](https://threejs.org) (pinned r160, vendored in `vendor/`) for an optional 3D background. No build step, no trackers, no CDN: the fonts are self-hosted too. GitHub Pages serves the files as they are.
 
 Live: https://harshavardhan-talakanti.github.io
 
 ## How this works (plain words)
 
-**The idea: "Neural City".** The portfolio is a night city whose landmarks are visual metaphors for the kind of work it describes (retrieval, neural networks, face landmarks). They are decoration, not data or claims.
+**It is a normal, scrolling web page first.** `index.html` holds seven sections (Welcome, About, Skills, Projects, Experience, Education, Contact) as ordinary HTML text. Nothing you read is drawn inside the 3D canvas, so the text can never be hidden by the scene. Links, the phone number and the email are real `<a>` links.
 
-**The scene (`js/world.js`).** Everything is made in code from basic shapes: boxes for buildings, cylinders and spheres for trees and street lights, flat planes for the road and the river. Windows, neon signs and the hologram are small drawings made on the fly (canvas textures). The sky is one big upside-down sphere with a small shader (a few lines of graphics code) that draws the deep navy gradient, the stars and the moon. Hundreds of copies of a shape (windows, clouds, document tiles) are drawn cheaply with `InstancedMesh`. The glowing dots (network nodes, data packets, vector points) are one custom `Points` shader each. The character and the dark scooter with its cyan glow are built from boxes and cylinders; arms and legs are pivots that rotate to ride or type.
+**The look (`style.css`).** One warm off-white "paper" colour, deep charcoal text and a single muted navy accent. Headlines use the serif font Newsreader, body text uses Inter; both are in `vendor/fonts/` (SIL Open Font Licence). Text panels ("sheets") are almost opaque so contrast stays high on top of the scene. The top bar is always visible, highlights the section you are in and has a thin progress line. On phones the links become a swipeable row.
 
-**The world map.** A glowing data highway runs "away" from the camera. Along it: the hologram terminal (About), a RAG district where document tiles fly into a glowing vector-space cloud and a query beam lights up the nearest neighbours (Skills), a river with a steel bridge, neon-signed towers for Stitch Fix, Walmart and Lenskart (a scanner shows a 68-point face-landmark mesh over a low-poly head), then an observatory and campus (Education). A huge neural-network constellation hangs in the sky, with signals travelling along its edges. The Projects stop rises above the clouds to a command-deck hangar; Contact is on a rooftop.
+**The calm 3D scene (`js/scene.js`).** Behind the page is a slowly "breathing" topographic map: a large grid whose height is a few smooth sine waves, drawn by a small shader as thin navy contour lines on paper, fading into the paper colour at the horizon. Seven small ring markers sit along a thin path, one per section. As you scroll, the camera glides along that path (`js/main.js` turns the scroll position into a number from 0 to 6 and the scene eases the camera toward it). The mouse nudges the camera very slightly. Motion is slow and small on purpose.
 
-**The loader (`js/main.js`).** The world is built in 11 small steps, one per frame, and each step prints a line in the boot terminal. The counter 000 to 100 is the smaller of "steps finished" and a minimum-time curve, so it never jumps. When it reaches 100 the "Click to Enter" button becomes active.
+**Scene toggle.** The "Scene: on/off" button in the top bar turns the 3D background off (a plain paper page) or on again.
 
-**The camera path.** The site is a list of 7 stops: Welcome, About, Skills, Projects, Experience, Education, Contact. Each stop says where the camera should sit and what it should look at. Every frame the camera moves a fraction of the way toward that target (an "ease toward" move), which gives smooth fly-throughs. The mouse or finger position nudges the camera a little for a parallax feel. At Skills you ride down the data highway; moving the pointer (or dragging a finger) steers, and you can collect glowing data nodes (a small score badge counts them; it is just a game, not a metric).
+**Simple version and fallbacks.** The page decides its mode before first paint. You get the plain page (same content, no canvas) if you have "reduce motion" turned on, if the URL has `?simple`, or if WebGL is not available (the script detects that and switches itself, and hides the toggle). With JavaScript off you also get the plain page. Add `?scene` to the URL to force the scene even with reduce-motion on (it then renders without animation).
 
-**The glitch transition.** When you change stops, the screen glitches and a scan line sweeps across. At the moment the screen is fully covered (0.8 s), the code moves the character and shows the new text, so there are no visible jumps.
-
-**The text overlays.** All text lives in `index.html` as ordinary HTML sections. In 3D mode, CSS turns each section into a layer on top of the canvas and only the active one is visible (the others are `inert`, so keyboard focus skips them). The skill labels are projected from 3D positions to screen positions each frame (`vector.project(camera)`) so they float beside the road. On narrow portrait phones they stack at the bottom instead. After the ride, all skills are laid out in a grid.
-
-**Controls.** Arrow keys (and PageUp/PageDown, Home, End), the on-screen arrows and dots, and the top-right icons all call the same `go(stopNumber)` function. Click or tap the character and it hops. In the Projects gallery, scrolling or the side arrows move the cards and the camera shifts sideways in sync.
-
-**Sound (`js/audio.js`).** Sound effects are made live with the Web Audio API (oscillators and filtered noise), so there are no audio files. They are **off by default** and nothing plays until you press the Sound button (the speaker icon, top right; press `M` or click again to mute). The audio system is not even created before that first click.
-
-**Simple version and reduced motion.** The page decides its mode before first paint. If the visitor has "reduce motion" turned on, or the browser has no WebGL, or JavaScript is off, they get the simple version: the same HTML sections stacked as a normal page, with no canvas, no loader and no animation. Everyone else can press the always-visible "Skip to simple version" link. Add `?simple` to the URL to force it, or `?3d` to force the 3D world even with reduce-motion on.
+**Gentle reveals.** Sections fade up a few pixels as they scroll into view (an `IntersectionObserver`). This is skipped for reduced motion, and a timer makes sure nothing stays hidden.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | All the content (real HTML text), the loader and the nav icons |
-| `style.css` | Dark theme for both the simple page and the 3D overlays |
-| `js/main.js` | Mode switch, loader, stops, camera, controls, labels |
-| `js/world.js` | The procedural 3D scene |
-| `js/audio.js` | Synthesised sound effects |
+| `index.html` | All the content (real HTML text) and the nav |
+| `style.css` | The whole look, for both the scene and the plain page |
+| `js/main.js` | Nav highlight, progress line, reveals, scene on/off, fallback |
+| `js/scene.js` | The contour-map landscape, markers and camera path |
 | `vendor/three.module.min.js` | Three.js r160 (MIT licence in `vendor/THREE-LICENSE.txt`) |
+| `vendor/fonts/` | Newsreader and Inter (woff2) with licence notes |
 
 ## Edit and preview locally
 

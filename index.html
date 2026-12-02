@@ -5,97 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Harshavardhan Talakanti | Generative AI Engineer</title>
   <meta name="description" content="Portfolio of Harshavardhan Talakanti, a Generative AI Engineer building production LLM and computer vision applications: RAG, agents and personalization.">
-  <meta name="theme-color" content="#05070b">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Fonts: Space Grotesk (bold headlines) + Inter (text). The only outside request. -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2305070b' stroke='%2341d8ff' stroke-width='5'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%23ff8a2a' font-family='Arial,sans-serif' font-weight='bold'%3EHT%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f6f3ee">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23f6f3ee'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle' fill='%231f3a5f' font-family='Georgia,serif'%3EHT%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="vendor/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <!-- Decide the mode before first paint: 3D by default, simple page if the visitor prefers reduced motion
-       (or the URL has ?simple). If JS is off, neither class is set and the simple page shows. -->
-  <script>(function(){var q=location.search,r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.add((q.indexOf('simple')<0&&(!r||q.indexOf('3d')>=0))?'world3d':'simple');})();</script>
-
-  <!-- Pinned Three.js r160, vendored in /vendor (no CDN, no build step) -->
+  <!-- Decide the mode before first paint. "scene" = calm 3D landscape behind the page. "simple" = plain page,
+       used for reduced motion, ?simple, or when WebGL fails (main.js switches then). No JS: neither class, plain page. -->
+  <script>(function(){var d=document.documentElement,q=location.search,r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;d.classList.add('js');d.classList.add((q.indexOf('simple')<0&&(!r||q.indexOf('scene')>=0))?'scene':'simple');})();</script>
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
-  <!-- Skip link: always the first thing keyboard users reach. Switches to the plain, static page. -->
-  <a class="skip" href="#simple-main" id="skipLink">Skip to simple version</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- 3D canvas (JS adds it here). Hidden in the simple version. -->
+  <!-- The calm 3D landscape (decorative). Everything you read is the HTML below, never the canvas. -->
   <div id="canvasHost" aria-hidden="true"></div>
 
-  <!-- ============ INTRO / LOADER (3D mode only) ============ -->
-  <div id="intro" class="intro">
-    <p class="intro__label">neural_city // boot</p>
-    <!-- Boot-terminal log: main.js adds one line per world-building step (decorative) -->
-    <ul class="boot" id="bootLog" aria-hidden="true"><li>&gt; boot neural_city --night</li></ul>
-    <div class="intro__count" aria-hidden="true"><span id="introNum">000</span></div>
-    <div class="intro__bottom">
-      <ul class="marks" aria-label="Tools I work with">
-        <!-- Simple marks drawn by me (not official logos) -->
-        <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="20" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="15" y="21" width="20" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="12" r="1.6" fill="currentColor"/><circle cx="29" cy="28" r="1.6" fill="currentColor"/></svg><span>Python</span></li>
-        <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M23 7 13 22h7l-3 11 11-16h-7z" fill="currentColor"/></svg><span>FastAPI</span></li>
-        <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="14" width="19" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="18" y="14" width="19" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>LangChain</span></li>
-        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 4c4 6 10 9 10 17a11 11 0 0 1-22 0c0-5 3-8 6-11l1 5c1-4 3-7 5-11z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="26" cy="9" r="2" fill="currentColor"/></svg><span>PyTorch</span></li>
-        <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="26" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="29" cy="26" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>OpenCV</span></li>
-      </ul>
-      <button id="enterBtn" class="btn btn--enter" type="button" disabled>Loading&hellip;</button>
+  <header class="nav" id="nav">
+    <div class="nav__row">
+      <a class="nav__brand" href="#hero">Harshavardhan Talakanti</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#about" data-sec="about">About</a>
+        <a href="#skills" data-sec="skills">Skills</a>
+        <a href="#projects" data-sec="projects">Projects</a>
+        <a href="#experience" data-sec="experience">Experience</a>
+        <a href="#education" data-sec="education">Education</a>
+        <a href="#contact" data-sec="contact">Contact</a>
+      </nav>
+      <button type="button" class="nav__scene" id="sceneBtn" aria-pressed="true" aria-label="Toggle the 3D landscape background" hidden>Scene: on</button>
     </div>
-  </div>
-
-  <!-- Glitch / scan-line layer used between stops (3D mode only; purely decorative) -->
-  <div id="wipe" class="wipe" aria-hidden="true"><i class="scanbar"></i><span>SYNCING</span></div>
-
-  <!-- ============ TOP-RIGHT ICON NAV ============ -->
-  <header class="topnav" id="topnav">
-    <a class="topnav__brand" href="#hero" data-go="hero" aria-label="Harshavardhan Talakanti, back to start">HT</a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><button type="button" id="soundBtn" class="icon" aria-pressed="false" aria-label="Sound effects: off. Press to turn on.">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><g class="waves"><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><path class="mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span id="soundText">Sound off</span></button></li>
-        <li><a class="icon" href="#about" data-go="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20c.8-4 4-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>About</span></a></li>
-        <li><a class="icon" href="#skills" data-go="skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.300 5.800.8-4.200 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800L3.6 9.6l5.800-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Skills</span></a></li>
-        <li><a class="icon" href="#projects" data-go="projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="14.5" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="14.5" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Projects</span></a></li>
-        <li><a class="icon" href="#experience" data-go="experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 13h17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Experience</span></a></li>
-        <li><a class="icon" href="#contact" data-go="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9.5L5 19.5v-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Contact</span></a></li>
-      </ul>
-    </nav>
+    <div class="nav__progress" id="progress" aria-hidden="true"></div>
   </header>
 
-  <!-- ============ CONTENT ============
-       One set of real HTML sections. In 3D mode each one is an overlay shown over the world;
-       in the simple version they are just stacked down the page. -->
-  <main id="simple-main" tabindex="-1">
+  <main id="main" tabindex="-1">
 
-    <!-- Stop 1: HERO -->
-    <section id="hero" class="stop stop--hero" aria-labelledby="hero-title" data-stop="hero">
-      <div class="stop__inner">
-        <h1 id="hero-title" class="display">Welcome to my World</h1>
-        <p class="lead">Hello, I'm Harshavardhan Talakanti &mdash; Generative AI Engineer, Fremont, CA.</p>
-        <p><a class="btn" href="#about" data-go="about">Start the Ride</a></p>
+    <section id="hero" class="stop stop--hero" aria-labelledby="hero-title" data-i="0">
+      <div class="hero">
+        <p class="eyebrow reveal">Welcome to my world</p>
+        <h1 id="hero-title" class="reveal">Harshavardhan Talakanti</h1>
+        <p class="hero__role reveal">Generative AI Engineer &middot; Fremont, CA</p>
+        <p class="hero__cta reveal">
+          <a class="btn" href="#projects">View projects</a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </p>
       </div>
+      <a class="scrollcue" href="#about" aria-label="Scroll to About"><span>Scroll</span><i aria-hidden="true"></i></a>
     </section>
 
-    <!-- Stop 2: ABOUT -->
-    <section id="about" class="stop stop--about" aria-labelledby="about-title" data-stop="about">
-      <div class="stop__inner">
+    <section id="about" class="stop" aria-labelledby="about-title" data-i="1">
+      <div class="sheet sheet--narrow reveal">
         <p class="eyebrow">01 &middot; About</p>
-        <h2 id="about-title" class="display display--sm">About me</h2>
-        <div class="panel">
-          <p>Generative AI Engineer with 4 years building production-grade LLM and computer vision applications &mdash; RAG, agents, and personalization systems. I design and ship reliable, high-quality AI applications.</p>
-        </div>
+        <h2 id="about-title">About me</h2>
+        <p class="about">Generative AI Engineer with 4 years building production-grade LLM and computer vision applications &mdash; RAG, agents, and personalization systems. I design and ship reliable, high-quality AI applications.</p>
       </div>
     </section>
 
-    <!-- Stop 3: SKILLS (the ride). In 3D mode each <li> floats in the world as the scooter passes it. -->
-    <section id="skills" class="stop stop--skills" aria-labelledby="skills-title" data-stop="skills">
-      <div class="stop__inner">
+    <section id="skills" class="stop" aria-labelledby="skills-title" data-i="2">
+      <div class="sheet sheet--wide reveal">
         <p class="eyebrow">02 &middot; Skills</p>
-        <h2 id="skills-title" class="display display--sm">Skills, on the road</h2>
-        <ul class="skill-list" id="skillList">
+        <h2 id="skills-title">Skills</h2>
+        <ul class="skills">
           <li><b>RAG &amp; Retrieval</b></li>
           <li><b>Prompt Engineering</b></li>
           <li><b>LangGraph Agents &amp; Tool Calling</b></li>
@@ -110,130 +78,111 @@
       </div>
     </section>
 
-    <!-- Stop 4: PROJECTS / WORK cloud gallery -->
-    <section id="projects" class="stop stop--projects" aria-labelledby="projects-title" data-stop="projects">
-      <div class="stop__inner">
+    <section id="projects" class="stop" aria-labelledby="projects-title" data-i="3">
+      <div class="sheet sheet--wide reveal">
         <p class="eyebrow">03 &middot; Projects &amp; work</p>
-        <h2 id="projects-title" class="display display--sm">Above the clouds</h2>
-        <div class="gallery-wrap">
-          <button type="button" class="gal-btn gal-btn--prev" id="galPrev" aria-label="Previous card">&#8249;</button>
-          <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Work and projects (scroll sideways)">
+        <h2 id="projects-title">Projects &amp; work</h2>
+        <div class="cards">
 
-            <article class="card">
-              <span class="hex" aria-hidden="true">01</span>
-              <h3>Stitch Fix</h3>
-              <p class="role">Generative AI Engineer (Hybrid Contract)</p>
-              <p class="meta">Jan 2025 &ndash; Present &middot; San Francisco, CA</p>
-              <ul>
-                <li>AI-powered personalization and style visualization</li>
-                <li>Python services and data pipelines</li>
-                <li>Evaluation and monitoring of generative models</li>
-              </ul>
-              <ul class="tags"><li class="t1">Personalization</li><li class="t2">Style visualization</li><li class="t3">Data pipelines</li><li class="t4">Evaluation</li></ul>
-            </article>
+          <article class="card">
+            <p class="card__no" aria-hidden="true">01</p>
+            <h3>Stitch Fix</h3>
+            <p class="card__role">Generative AI Engineer (Hybrid Contract)</p>
+            <p class="card__meta">Jan 2025 &ndash; Present &middot; San Francisco, CA</p>
+            <ul>
+              <li>AI-powered personalization and style visualization</li>
+              <li>Python services and data pipelines</li>
+              <li>Evaluation and monitoring of generative models</li>
+            </ul>
+            <p class="card__tags">Personalization &middot; Style visualization &middot; Data pipelines &middot; Evaluation</p>
+          </article>
 
-            <article class="card">
-              <span class="hex" aria-hidden="true">02</span>
-              <h3>Walmart</h3>
-              <p class="role">AI Engineer (Hybrid Contract)</p>
-              <p class="meta">Jun 2024 &ndash; Dec 2024 &middot; Bentonville, AR</p>
-              <ul>
-                <li>ML models for product recommendations and personalization</li>
-                <li>Data pipelines and feature engineering</li>
-                <li>Model evaluation, A/B testing, monitoring and logging</li>
-              </ul>
-              <ul class="tags"><li class="t2">Recommendations</li><li class="t3">Feature engineering</li><li class="t1">A/B testing</li><li class="t5">Monitoring</li></ul>
-            </article>
+          <article class="card">
+            <p class="card__no" aria-hidden="true">02</p>
+            <h3>Walmart</h3>
+            <p class="card__role">AI Engineer (Hybrid Contract)</p>
+            <p class="card__meta">Jun 2024 &ndash; Dec 2024 &middot; Bentonville, AR</p>
+            <ul>
+              <li>ML models for product recommendations and personalization</li>
+              <li>Data pipelines and feature engineering</li>
+              <li>Model evaluation, A/B testing, monitoring and logging</li>
+            </ul>
+            <p class="card__tags">Recommendations &middot; Feature engineering &middot; A/B testing &middot; Monitoring</p>
+          </article>
 
-            <article class="card">
-              <span class="hex" aria-hidden="true">03</span>
-              <h3>Lenskart</h3>
-              <p class="role">Software Engineer</p>
-              <p class="meta">Jul 2019 &ndash; May 2022 &middot; Bangalore, India</p>
-              <ul>
-                <li>AR virtual try-on for eyeglasses</li>
-                <li>Computer vision pipelines with face detection, facial landmark tracking and pose estimation</li>
-                <li>Image preprocessing and real-time rendering</li>
-                <li>Contributed to reducing return rates by improving virtual fit accuracy</li>
-              </ul>
-              <ul class="tags"><li class="t4">AR</li><li class="t5">Computer vision</li><li class="t1">Face landmarks</li><li class="t3">Real-time rendering</li></ul>
-            </article>
+          <article class="card">
+            <p class="card__no" aria-hidden="true">03</p>
+            <h3>Lenskart</h3>
+            <p class="card__role">Software Engineer</p>
+            <p class="card__meta">Jul 2019 &ndash; May 2022 &middot; Bangalore, India</p>
+            <ul>
+              <li>AR virtual try-on for eyeglasses</li>
+              <li>Computer vision pipelines with face detection, facial landmark tracking and pose estimation</li>
+              <li>Image preprocessing and real-time rendering</li>
+              <li>Contributed to reducing return rates by improving virtual fit accuracy</li>
+            </ul>
+            <p class="card__tags">AR &middot; Computer vision &middot; Face landmarks &middot; Real-time rendering</p>
+          </article>
 
-            <article class="card card--personal">
-              <span class="hex" aria-hidden="true">04</span>
-              <p class="personal-flag">Personal project &middot; not employer work</p>
-              <h3>rag-qa-eval</h3>
-              <p class="meta"><a href="https://github.com/harshavardhan-talakanti/rag-qa-eval" target="_blank" rel="noopener">github.com/harshavardhan-talakanti/rag-qa-eval</a></p>
-              <ul>
-                <li>RAG Q&amp;A app for a synthetic retail/eyewear store, with an evaluation harness</li>
-                <li>Real results on 26 hand-written questions: hit@1 0.96, hit@3 1.0, MRR 0.98</li>
-                <li>Small synthetic set; LLM-judge scoring not yet run</li>
-              </ul>
-              <ul class="tags"><li class="t1">FastAPI</li><li class="t2">LangGraph</li><li class="t3">Chroma</li><li class="t4">Local embeddings</li><li class="t5">Eval harness</li></ul>
-            </article>
+          <article class="card card--personal">
+            <p class="card__no" aria-hidden="true">04</p>
+            <p class="card__flag">Personal project &middot; not employer work</p>
+            <h3>rag-qa-eval</h3>
+            <p class="card__meta"><a href="https://github.com/harshavardhan-talakanti/rag-qa-eval" target="_blank" rel="noopener">github.com/harshavardhan-talakanti/rag-qa-eval</a></p>
+            <ul>
+              <li>RAG Q&amp;A app for a synthetic retail/eyewear store, with an evaluation harness</li>
+              <li>Real results on 26 hand-written questions: hit@1 0.96, hit@3 1.0, MRR 0.98</li>
+              <li>Small synthetic set; LLM-judge scoring not yet run</li>
+            </ul>
+            <p class="card__tags">FastAPI &middot; LangGraph &middot; Chroma &middot; Local embeddings &middot; Eval harness</p>
+          </article>
 
-          </div>
-          <button type="button" class="gal-btn gal-btn--next" id="galNext" aria-label="Next card">&#8250;</button>
         </div>
       </div>
     </section>
 
-    <!-- Stop 5: EXPERIENCE (at the Ferris wheel) -->
-    <section id="experience" class="stop stop--experience" aria-labelledby="exp-title" data-stop="experience">
-      <div class="stop__inner">
+    <section id="experience" class="stop" aria-labelledby="exp-title" data-i="4">
+      <div class="sheet sheet--mid reveal">
         <p class="eyebrow">04 &middot; Experience</p>
-        <h2 id="exp-title" class="display display--sm">Where I've worked</h2>
-        <ol class="timeline panel">
-          <li><span class="when">Jan 2025 &ndash; Present</span><b>Generative AI Engineer (Hybrid Contract)</b><span>Stitch Fix, San Francisco, CA</span></li>
-          <li><span class="when">Jun 2024 &ndash; Dec 2024</span><b>AI Engineer (Hybrid Contract)</b><span>Walmart, Bentonville, AR</span></li>
-          <li><span class="when">Jul 2019 &ndash; May 2022</span><b>Software Engineer</b><span>Lenskart, Bangalore, India</span></li>
+        <h2 id="exp-title">Experience</h2>
+        <ol class="timeline">
+          <li><span class="when">Jan 2025 &ndash; Present</span><div><b>Generative AI Engineer (Hybrid Contract)</b><span>Stitch Fix, San Francisco, CA</span></div></li>
+          <li><span class="when">Jun 2024 &ndash; Dec 2024</span><div><b>AI Engineer (Hybrid Contract)</b><span>Walmart, Bentonville, AR</span></div></li>
+          <li><span class="when">Jul 2019 &ndash; May 2022</span><div><b>Software Engineer</b><span>Lenskart, Bangalore, India</span></div></li>
         </ol>
       </div>
     </section>
 
-    <!-- Stop 6: EDUCATION (by the river) -->
-    <section id="education" class="stop stop--education" aria-labelledby="edu-title" data-stop="education">
-      <div class="stop__inner">
+    <section id="education" class="stop" aria-labelledby="edu-title" data-i="5">
+      <div class="sheet sheet--mid reveal">
         <p class="eyebrow">05 &middot; Education</p>
-        <h2 id="edu-title" class="display display--sm">Where I studied</h2>
-        <ol class="timeline panel">
-          <li><span class="when">Jan 2022 &ndash; Apr 2024</span><b>MS in Information Technology and Management</b><span>Webster University</span></li>
-          <li><span class="when">2015 &ndash; 2019</span><b>BE in Electronics and Communications Engineering</b><span>Sathyabama University, Chennai</span></li>
+        <h2 id="edu-title">Education</h2>
+        <ol class="timeline">
+          <li><span class="when">Jan 2022 &ndash; Apr 2024</span><div><b>MS in Information Technology and Management</b><span>Webster University</span></div></li>
+          <li><span class="when">2015 &ndash; 2019</span><div><b>BE in Electronics and Communications Engineering</b><span>Sathyabama University, Chennai</span></div></li>
         </ol>
       </div>
     </section>
 
-    <!-- Stop 7: CONTACT (rooftop) -->
-    <section id="contact" class="stop stop--contact" aria-labelledby="contact-title" data-stop="contact">
-      <div class="stop__inner">
+    <section id="contact" class="stop" aria-labelledby="contact-title" data-i="6">
+      <div class="sheet sheet--narrow reveal">
         <p class="eyebrow">06 &middot; Contact</p>
-        <h2 id="contact-title" class="display">Open to work &mdash; recruiters welcome</h2>
+        <h2 id="contact-title" class="contact__title">Open to work &mdash; recruiters welcome</h2>
         <p class="lead">Let's build something with AI.</p>
         <p class="links">
           <a class="btn" href="https://www.linkedin.com/in/harshavardhan-talakanti" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn--ghost" href="https://github.com/harshavardhan-talakanti" target="_blank" rel="noopener">GitHub</a>
         </p>
-        <!-- Direct contact details (plain HTML so they stay readable in the simple version too) -->
         <ul class="direct">
-          <li>Phone: <a href="tel:+15109368174">+1 (510) 936-8174</a></li>
-          <li>Email: <a href="mailto:harshareddy2298@gmail.com">harshareddy2298@gmail.com</a></li>
+          <li><span>Phone</span><a href="tel:+15109368174">+1 (510) 936-8174</a></li>
+          <li><span>Email</span><a href="mailto:harshareddy2298@gmail.com">harshareddy2298@gmail.com</a></li>
         </ul>
       </div>
     </section>
 
-    <p class="simple-note" id="simpleNote">This is the simple version of the site. <button type="button" id="to3d" class="linkbtn">Try the 3D world</button></p>
   </main>
 
-  <!-- ============ BOTTOM CONTROLS (3D mode) ============ -->
-  <div class="hud" id="hud">
-    <button type="button" class="hud__arrow" id="prevBtn" aria-label="Previous stop">&#8592;</button>
-    <ol class="dots" id="dots" aria-label="Stops"></ol>
-    <button type="button" class="hud__arrow" id="nextBtn" aria-label="Next stop">&#8594;</button>
-  </div>
-  <p class="hud__hint" id="hint" aria-hidden="true">Use &larr; &rarr; keys, the arrows, or the icons</p>
-  <div class="mission" id="mission" aria-hidden="true">Data nodes <b id="missionCount">0</b>/10</div>
   <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
-
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
