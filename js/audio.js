@@ -32,7 +32,7 @@ function tone(freq, delay, dur, type = 'sine', vol = 0.06, glideTo = null) {
   osc.stop(t0 + dur + 0.05);
 }
 
-// Filtered noise that sweeps upward: the "whoosh" used for cloud transitions
+// Filtered noise that sweeps up and down: the base of the glitch sound used for transitions
 function whoosh() {
   const dur = 1.1;
   const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
@@ -57,7 +57,9 @@ function whoosh() {
 const effects = {
   ui:     () => { tone(880, 0, 0.07, 'sine', 0.05); tone(1320, 0.05, 0.08, 'sine', 0.04); },
   enter:  () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.18, 'triangle', 0.06)),
-  whoosh: () => whoosh(),
+  glitch: () => { whoosh(); [0, 0.12, 0.31, 0.5].forEach((d, i) => tone(200 + i * 330, d, 0.06, 'square', 0.03, 90)); },
+  collect: () => { tone(880, 0, 0.09, 'triangle', 0.06); tone(1320, 0.07, 0.14, 'triangle', 0.06); },
+  tick:   () => tone(1500, 0, 0.025, 'square', 0.02),
   label:  () => tone(660, 0, 0.16, 'triangle', 0.045, 990),
   hop:    () => tone(300, 0, 0.18, 'square', 0.04, 760),
   toggle: () => tone(740, 0, 0.1, 'sine', 0.05)

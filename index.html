@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Harshavardhan Talakanti | Generative AI Engineer</title>
   <meta name="description" content="Portfolio of Harshavardhan Talakanti, a Generative AI Engineer building production LLM and computer vision applications: RAG, agents and personalization.">
-  <meta name="theme-color" content="#f3f2f0">
+  <meta name="theme-color" content="#05070b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Fonts: Cormorant Garamond (thin serif headlines) + Inter (small text). The only outside request. -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23f6a98e'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EHT%3C/text%3E%3C/svg%3E">
+  <!-- Fonts: Space Grotesk (bold headlines) + Inter (text). The only outside request. -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2305070b' stroke='%2341d8ff' stroke-width='5'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%23ff8a2a' font-family='Arial,sans-serif' font-weight='bold'%3EHT%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <!-- Decide the mode before first paint: 3D by default, simple page if the visitor prefers reduced motion
        (or the URL has ?simple). If JS is off, neither class is set and the simple page shows. -->
@@ -28,7 +28,9 @@
 
   <!-- ============ INTRO / LOADER (3D mode only) ============ -->
   <div id="intro" class="intro">
-    <p class="intro__label">Loading the world</p>
+    <p class="intro__label">neural_city // boot</p>
+    <!-- Boot-terminal log: main.js adds one line per world-building step (decorative) -->
+    <ul class="boot" id="bootLog" aria-hidden="true"><li>&gt; boot neural_city --night</li></ul>
     <div class="intro__count" aria-hidden="true"><span id="introNum">000</span></div>
     <div class="intro__bottom">
       <ul class="marks" aria-label="Tools I work with">
@@ -43,22 +45,8 @@
     </div>
   </div>
 
-  <!-- Pink cloud wipe used between stops (3D mode only; purely decorative) -->
-  <div id="wipe" class="wipe" aria-hidden="true">
-    <svg viewBox="0 0 2000 1000" preserveAspectRatio="none">
-      <rect x="260" y="0" width="1480" height="1000" fill="#f8c1cc"/>
-      <g fill="#f8c1cc">
-        <circle cx="260" cy="80" r="170"/><circle cx="240" cy="260" r="210"/><circle cx="280" cy="470" r="180"/><circle cx="230" cy="660" r="220"/><circle cx="270" cy="880" r="190"/>
-        <circle cx="1740" cy="120" r="190"/><circle cx="1770" cy="330" r="200"/><circle cx="1730" cy="540" r="190"/><circle cx="1760" cy="760" r="210"/><circle cx="1740" cy="950" r="180"/>
-      </g>
-      <g fill="#fde3e6">
-        <circle cx="520" cy="140" r="150"/><circle cx="900" cy="860" r="190"/><circle cx="1250" cy="200" r="170"/><circle cx="1500" cy="700" r="160"/><circle cx="700" cy="520" r="140"/>
-      </g>
-      <g fill="#f5a9bd">
-        <circle cx="380" cy="640" r="160"/><circle cx="1100" cy="470" r="150"/><circle cx="1400" cy="940" r="170"/><circle cx="1000" cy="60" r="150"/>
-      </g>
-    </svg>
-  </div>
+  <!-- Glitch / scan-line layer used between stops (3D mode only; purely decorative) -->
+  <div id="wipe" class="wipe" aria-hidden="true"><i class="scanbar"></i><span>SYNCING</span></div>
 
   <!-- ============ TOP-RIGHT ICON NAV ============ -->
   <header class="topnav" id="topnav">
@@ -215,7 +203,7 @@
       </div>
     </section>
 
-    <!-- Stop 7: CONTACT (sunset viewpoint) -->
+    <!-- Stop 7: CONTACT (rooftop) -->
     <section id="contact" class="stop stop--contact" aria-labelledby="contact-title" data-stop="contact">
       <div class="stop__inner">
         <p class="eyebrow">06 &middot; Contact</p>
@@ -243,6 +231,7 @@
     <button type="button" class="hud__arrow" id="nextBtn" aria-label="Next stop">&#8594;</button>
   </div>
   <p class="hud__hint" id="hint" aria-hidden="true">Use &larr; &rarr; keys, the arrows, or the icons</p>
+  <div class="mission" id="mission" aria-hidden="true">Data nodes <b id="missionCount">0</b>/10</div>
   <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
 
   <script type="module" src="js/main.js"></script>

@@ -62,7 +62,7 @@ async function start3D() {
   renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); goSimple('The 3D view was interrupted, so here is the simple version.'); });
 
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 1600);
-  const { world, steps } = createWorld();
+  const { world, steps } = createWorld({ mobile });
 
   function resize() {
     const w = innerWidth, h = innerHeight;
@@ -70,6 +70,7 @@ async function start3D() {
     camera.aspect = w / h;
     camera.fov = camera.aspect < 0.9 ? 68 : 55;       // wider view on portrait phones
     camera.updateProjectionMatrix();
+    world.setView(h, camera.fov, renderer.getPixelRatio());   // keeps glowing point sprites a sensible size
     skillList.classList.toggle('stack', camera.aspect < 0.9);
   }
   const skillList = $('#skillList');
@@ -78,22 +79,24 @@ async function start3D() {
 
   // ---------- state of the character ----------
   // S describes where the rider is and what they're doing. Each stop's enter() sets it.
-  const S = { x: 0, z: 0, rider: true, walking: false, riding: false, speed: 0, wheel: 0, hop: 0 };
+  const S = { x: 0, y: 0, z: 0, rider: true, typing: false, riding: false, speed: 0, wheel: 0, hop: 0 };
+  let mission = 0;                                    // data nodes collected during the Skills ride
   let time = 0;
 
-  function mount(x, z) {               // character stands on the scooter
-    S.rider = true; S.walking = false; S.riding = false; S.speed = 0; S.x = x; S.z = z;
+  function mount(x, z, y = 0) {        // character stands on the scooter
+    S.rider = true; S.typing = false; S.riding = false; S.speed = 0; S.x = x; S.y = y; S.z = z;
     world.scooter.group.add(world.char.group);
     world.char.group.position.set(0, 0.23, 0.12); world.char.group.rotation.set(0, 0, 0);
-    world.scooter.group.rotation.y = 0;
+    world.scooter.group.rotation.set(0, 0, 0);
   }
-  function parkAndWalk() {             // scooter parked, character walks toward the tower
-    S.rider = false; S.walking = true; S.riding = false; S.x = 0.4; S.z = -3.6;
-    world.scooter.group.position.set(-1.6, 0, -8); world.scooter.group.rotation.y = 0.5;
-    world.char.group.parent.remove(world.char.group);
+  function standAt(x, y, z, bike) {    // character on foot; bike = [x, y, z, yaw] parks the scooter beside them
+    S.rider = false; S.typing = false; S.riding = false; S.x = x; S.y = y; S.z = z;
+    world.scooter.group.position.set(bike[0], bike[1], bike[2]); world.scooter.group.rotation.set(0, bike[3], 0);
     world.scooter.group.parent.add(world.char.group);
     world.char.group.rotation.set(0, 0, 0);
   }
+  const atTerminal = () => { standAt(0, 0, -3.4, [-2.6, 0, -3.1, 0.6]); S.typing = true; };   // About: typing on the hologram
+  const onRoof = () => standAt(world.roof.x, world.roof.y, world.roof.z, [world.roof.x - 1.6, world.roof.y, world.roof.z + 3, 1.3]);   // Contact: rooftop
 
   // ---------- skill labels that float in the world during the ride ----------
   const labels = $$('li', skillList).map((li, i) => ({
@@ -106,21 +109,27 @@ async function start3D() {
   }
   function showSummary() { skillList.classList.add('summary'); labels.forEach((l) => { l.li.style.opacity = ''; l.li.style.transform = ''; l.li.classList.add('on'); }); }
 
+  // ---------- mini mission: collect data nodes during the ride ----------
+  const missionEl = $('#mission'), missionCount = $('#missionCount');
+  function resetMission() { mission = 0; missionCount.textContent = '0'; world.resetNodes(); }
+
   // ---------- what each stop does with the character and the camera ----------
   const galleryEl = $('#gallery');
   let galProg = 0;                                    // 0..1: how far the gallery is scrolled (drives camera parallax)
   const stopDefs = {
     // enter() = set up the character. cam(p) = where the camera should be; p is the point to follow.
     intro:      { enter() { mount(0, 0); }, cam: () => [0, 1.35, 9.5, 0, 0.85, 0] },
-    hero:       { enter() { mount(0, 0); }, cam: () => [-1.8, 5.2, 12, 0.5, 19, -120] },
-    about:      { enter() { parkAndWalk(); }, entry: { x: 0.4, z: -3.6 },
-                  cam: (p) => [p.x - 3.4, 2.3, p.z + 6.5, p.x + 1, 1.7, p.z - 16] },
-    skills:     { enter() { mount(-0.9, -36); S.riding = true; resetLabels(); }, entry: { x: -0.9, z: -36 },
-                  cam: (p) => [p.x + 3.4, 2.5, p.z + 7, p.x - 1.2, 1.5, p.z - 14] },
-    projects:   { enter() { mount(-0.9, -132); }, cam: () => { const gx = (galProg - 0.5) * 44; return [gx, 74, -118, gx * 0.7, 54, -260]; } },
-    experience: { enter() { mount(-0.9, -132); }, cam: () => [3, 8, -60, -30, 15, -98] },
-    education:  { enter() { mount(-0.9, -132); }, cam: () => [4, 3.5, -157, 60, 3, -185] },
-    contact:    { enter() { mount(-0.9, -132); }, cam: () => [2.5, 6, -150, -4, 20, -285] }
+    hero:       { enter() { mount(0, 0); }, cam: () => [-1.8, 7, 16, 0.5, 38, -150] },          // looks up at the neural constellation
+    about:      { enter() { atTerminal(); }, cam: () => [-2.3, 2.0, 1.4, 0.2, 1.9, -6] },         // beside the character, facing the hologram
+    skills:     { enter() { mount(-0.9, -36); S.riding = true; resetLabels(); resetMission(); }, entry: { x: -0.9, y: 0, z: -36 },
+                  cam: (p) => {                                       // while passing the RAG district the view swings left to show it
+                    const f = Math.max(0, Math.min(1, (p.z + 86) / 14, (-44 - p.z) / 14)), s = f * f * (3 - 2 * f);
+                    return [p.x + 3.4, 2.5 + 1.2 * s, p.z + 7, p.x - 1.2 - 9 * s, 1.5 + 5 * s, p.z - 14];
+                  } },
+    projects:   { enter() { mount(-0.9, -132); }, cam: () => { const gx = (galProg - 0.5) * 44; return [gx, 74, -118, gx * 0.7, 48, -260]; } },   // above the clouds, over the command deck
+    experience: { enter() { mount(-0.9, -132); }, cam: () => [-3, 5.5, -6, 9, 8, -52] },        // looks at the career towers + face scan
+    education:  { enter() { mount(-0.9, -132); }, cam: () => [2, 7, -165, 2, 10, -216] },     // observatory + campus across the bridge
+    contact:    { enter() { onRoof(); }, cam: () => [world.roof.x + 3.4, world.roof.y + 2.8, world.roof.z + 7, -2, 13, -90] }   // rooftop over the city
   };
 
   // ---------- camera director ----------
@@ -146,15 +155,17 @@ async function start3D() {
   // ---------- per-frame world update ----------
   function updateWorld(dt) {
     if (!world.char) { world.update(dt, time, camera.position); return; }   // characters are built in the last loader step
-    // walking (About) and riding (Skills) move the character along the road
-    if (currentId === 'about' && S.walking) {
-      S.z -= 1.5 * dt;
-      if (S.z <= -34) { S.z = -34; S.walking = false; }
-    }
+    // riding (Skills): steer toward the pointer / finger, collect glowing data nodes
+    let yaw = 0;
     if (currentId === 'skills' && S.riding) {
       const target = S.z > -116 ? 7.5 : 0;           // slow down near the end of the road
       S.speed += (target - S.speed) * (1 - Math.exp(-2 * dt));
       S.z -= S.speed * dt;
+      const tx = Math.max(-3.4, Math.min(1.6, -0.9 + pointer.x * 2.6));
+      yaw = Math.max(-0.35, Math.min(0.35, (S.x - tx) * 0.15));
+      S.x += (tx - S.x) * (1 - Math.exp(-3 * dt));
+      const got = world.collectNodes(S.x, S.z);
+      if (got) { mission += got; missionCount.textContent = mission; audio.play('collect'); }
       if (S.z < -118 && S.speed < 0.3) { S.riding = false; S.speed = 0; showSummary(); }   // coasted to a stop near the bridge
       S.wheel -= S.speed * dt / 0.17;                // wheel turn = distance / radius
     }
@@ -163,14 +174,14 @@ async function start3D() {
 
     world.scooter.spin(S.wheel);
     if (S.rider) {
-      world.scooter.group.position.set(S.x, hopY, S.z);
+      world.scooter.group.position.set(S.x, S.y + hopY, S.z);
+      world.scooter.group.rotation.y = yaw;
       world.char.pose('ride', time, 1);
-      world.scooter.group.rotation.z = S.riding ? Math.sin(time * 9) * 0.01 : 0;
+      world.scooter.group.rotation.z = S.riding ? Math.sin(time * 9) * 0.01 - yaw * 0.4 : 0;
     } else {
-      world.char.group.position.set(S.x, hopY, S.z);
-      world.char.pose(S.walking ? 'walk' : 'idle', time, 1);
+      world.char.group.position.set(S.x, S.y + hopY, S.z);
+      world.char.pose(S.typing ? 'type' : 'idle', time, 1);
     }
-    if (!S.rider) world.scooter.group.position.y = 0;
     world.update(dt, time, camera.position);
 
     if (currentId === 'skills') updateLabels();
@@ -193,7 +204,7 @@ async function start3D() {
       tmp.copy(l.anchor).project(camera);
       const visible = tmp.z < 1 && Math.abs(tmp.x) < 1.15 && tmp.y > -1 && tmp.y < 1.1;
       l.li.style.opacity = visible ? '1' : '0';
-      l.li.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px, ${(-tmp.y * 0.5 + 0.5) * innerHeight}px) translate(-50%, -100%)`;
+      l.li.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px, ${Math.max(210, (-tmp.y * 0.5 + 0.5) * innerHeight)}px) translate(-50%, -100%)`;
     });
   }
 
@@ -217,7 +228,11 @@ async function start3D() {
     $('#prevBtn').disabled = index <= 0; $('#nextBtn').disabled = index >= STOPS.length - 1;
   }
 
-  function playWipe() { wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go'); audio.play('whoosh'); }
+  // Glitch / scan-line transition: the screen glitches, a dark scan layer covers it at 0.8 s, then clears
+  function playWipe() {
+    wipe.classList.remove('go'); host.classList.remove('glitch'); void wipe.offsetWidth;
+    wipe.classList.add('go'); host.classList.add('glitch'); audio.play('glitch');
+  }
 
   function go(i) {
     i = Math.max(0, Math.min(STOPS.length - 1, i));
@@ -226,14 +241,17 @@ async function start3D() {
     clearTimeout(pending);
     audio.play('ui');
     showSection(null);                                // hide the old text at once
+    missionEl.classList.remove('on');
     playWipe();
     currentId = id; transitionUntil = time + 1.1;     // camera starts flying right away
+    world.setStop(id);
     renderHud();
-    // At the middle of the cloud wipe (screen fully covered) swap the character state and show the new text
+    // At the middle of the glitch transition (screen fully covered) swap the character state and show the new text
     pending = setTimeout(() => {
       pending = null;
       stopDefs[id].enter();
       showSection(id);
+      missionEl.classList.toggle('on', id === 'skills');
       announcer.textContent = `Stop ${i + 1} of ${STOPS.length}: ${STOPS[i].name}`;
       history.replaceState(null, '', '#' + id);
     }, 800);
@@ -284,8 +302,13 @@ async function start3D() {
   showSection(null);
   $$('.stop').forEach((s) => s.setAttribute('inert', ''));
 
+  const bootLog = $('#bootLog');
+  function logLine(text, last) {                      // boot-terminal style log, one line per build step
+    const li = document.createElement('li'); li.textContent = (last ? '> ' : '[ok] ') + text; bootLog.appendChild(li);
+    audio.play('tick');
+  }
   function updateLoader() {
-    if (built < steps.length) { steps[built](); built++; if (built === steps.length) stopDefs.intro.enter(); }   // build one piece per frame; place the rider when the last piece (the character) exists
+    if (built < steps.length) { steps[built].fn(); logLine(steps[built].label); built++; if (built === steps.length) { stopDefs.intro.enter(); logLine('ready. press enter', true); } }   // build one piece per frame; place the rider when the last piece (the character) exists
     const timeFrac = Math.min(1, (performance.now() - startTime) / MIN_MS);
     const target = Math.min(built / steps.length, timeFrac * timeFrac * (3 - 2 * timeFrac)) * 100;
     shownCount += (target - shownCount) * 0.25;
@@ -299,8 +322,8 @@ async function start3D() {
     if (!ready) return;
     audio.play('enter'); playWipe();
     intro.classList.add('leaving');
-    setTimeout(() => { mixTarget = 1; }, 650);                         // fade pale grey -> sunset behind the clouds
-    index = 0; currentId = 'hero'; transitionUntil = time + 1.1; renderHud();
+    setTimeout(() => { mixTarget = 1; }, 650);                         // fade the near-black intro into the night city
+    index = 0; currentId = 'hero'; transitionUntil = time + 1.1; world.setStop('hero'); renderHud();
     setTimeout(() => {
       introActive = false; intro.remove(); stopDefs.hero.enter();
       root.classList.add('entered'); showSection('hero');

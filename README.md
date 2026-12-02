@@ -6,15 +6,17 @@ Live: https://harshavardhan-talakanti.github.io
 
 ## How this works (plain words)
 
-**The scene (`js/world.js`).** Everything you see is made in code from basic shapes: boxes for buildings, cylinders and spheres for trees and lampposts, a torus for the Ferris wheel, stacked slanted beams for the Eiffel Tower, flat planes for the road and the river. The colours are a soft pastel sunset palette. The sky is one big upside-down sphere with a small shader (a few lines of graphics code) that blends orange, pink and peach and draws the sun. The pink clouds are one `InstancedMesh`, which is a way to draw hundreds of copies of a squashed sphere very cheaply. The grey character and the yellow scooter are also built from boxes and cylinders; the arms and legs are pivots that get rotated to walk or ride.
+**The idea: "Neural City".** The portfolio is a night city whose landmarks are visual metaphors for the kind of work it describes (retrieval, neural networks, face landmarks). They are decoration, not data or claims.
 
-**The world map.** The pink road runs straight "away" from the camera. Along it are the park with the Ferris wheel, the Seine and a stone bridge, and then the Eiffel Tower at the end of the road.
+**The scene (`js/world.js`).** Everything is made in code from basic shapes: boxes for buildings, cylinders and spheres for trees and street lights, flat planes for the road and the river. Windows, neon signs and the hologram are small drawings made on the fly (canvas textures). The sky is one big upside-down sphere with a small shader (a few lines of graphics code) that draws the deep navy gradient, the stars and the moon. Hundreds of copies of a shape (windows, clouds, document tiles) are drawn cheaply with `InstancedMesh`. The glowing dots (network nodes, data packets, vector points) are one custom `Points` shader each. The character and the dark scooter with its cyan glow are built from boxes and cylinders; arms and legs are pivots that rotate to ride or type.
 
-**The loader (`js/main.js`).** The world is built in 8 small steps, one per frame. The counter 000 to 100 is the smaller of "steps finished" and a minimum-time curve, so it never jumps. When it reaches 100 the "Click to Enter" button becomes active. Clicking it plays a pink cloud wipe while the pale grey intro colours fade into the sunset.
+**The world map.** A glowing data highway runs "away" from the camera. Along it: the hologram terminal (About), a RAG district where document tiles fly into a glowing vector-space cloud and a query beam lights up the nearest neighbours (Skills), a river with a steel bridge, neon-signed towers for Stitch Fix, Walmart and Lenskart (a scanner shows a 68-point face-landmark mesh over a low-poly head), then an observatory and campus (Education). A huge neural-network constellation hangs in the sky, with signals travelling along its edges. The Projects stop rises above the clouds to a command-deck hangar; Contact is on a rooftop.
 
-**The camera path.** The site is a list of 7 stops: Welcome, About, Skills, Projects, Experience, Education, Contact. Each stop says where the camera should sit and what it should look at. Every frame the camera moves a fraction of the way toward that target (an "ease toward" move), which gives smooth fly-throughs. At About the character walks toward the tower and the camera follows; at Skills the character rides the scooter down the road at a steady speed; at Projects the camera rises above the cloud layer; the Experience stop looks at the Ferris wheel; Education looks down the river; Contact looks at the tower and the sunset. The mouse or finger position nudges the camera a little for a parallax feel.
+**The loader (`js/main.js`).** The world is built in 11 small steps, one per frame, and each step prints a line in the boot terminal. The counter 000 to 100 is the smaller of "steps finished" and a minimum-time curve, so it never jumps. When it reaches 100 the "Click to Enter" button becomes active.
 
-**The cloud transition.** When you change stops, a pink SVG cloud shape slides across the screen. At the moment the screen is fully covered (0.8 s), the code swaps the character into its new position and shows the new text, so there are no visible jumps.
+**The camera path.** The site is a list of 7 stops: Welcome, About, Skills, Projects, Experience, Education, Contact. Each stop says where the camera should sit and what it should look at. Every frame the camera moves a fraction of the way toward that target (an "ease toward" move), which gives smooth fly-throughs. The mouse or finger position nudges the camera a little for a parallax feel. At Skills you ride down the data highway; moving the pointer (or dragging a finger) steers, and you can collect glowing data nodes (a small score badge counts them; it is just a game, not a metric).
+
+**The glitch transition.** When you change stops, the screen glitches and a scan line sweeps across. At the moment the screen is fully covered (0.8 s), the code moves the character and shows the new text, so there are no visible jumps.
 
 **The text overlays.** All text lives in `index.html` as ordinary HTML sections. In 3D mode, CSS turns each section into a layer on top of the canvas and only the active one is visible (the others are `inert`, so keyboard focus skips them). The skill labels are projected from 3D positions to screen positions each frame (`vector.project(camera)`) so they float beside the road. On narrow portrait phones they stack at the bottom instead. After the ride, all skills are laid out in a grid.
 
@@ -29,7 +31,7 @@ Live: https://harshavardhan-talakanti.github.io
 | File | What it is |
 | --- | --- |
 | `index.html` | All the content (real HTML text), the loader and the nav icons |
-| `style.css` | Looks for both the simple page and the 3D overlays |
+| `style.css` | Dark theme for both the simple page and the 3D overlays |
 | `js/main.js` | Mode switch, loader, stops, camera, controls, labels |
 | `js/world.js` | The procedural 3D scene |
 | `js/audio.js` | Synthesised sound effects |
