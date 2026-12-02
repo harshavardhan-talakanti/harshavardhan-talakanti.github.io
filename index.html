@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshavardhan Talakanti | Generative AI Engineer</title>
+  <meta name="description" content="Generative AI Engineer | Computer Vision, RAG, Python | Personalization &amp; AR Visualization | SF Bay Area">
+  <meta name="theme-color" content="#0b0b0c">
+  <!-- Fonts: Anton (big headings) + Inter (body). Only external request on the page. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0b0c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ff4d1c' font-family='Impact,sans-serif'%3EHT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky minimal nav -->
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Back to top">HT<span>.</span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Side section indicator (JS highlights the active number) -->
+  <aside class="side" aria-hidden="true">
+    <a href="#top" data-target="top" class="is-active">01</a>
+    <a href="#about" data-target="about">02</a>
+    <a href="#experience" data-target="experience">03</a>
+    <a href="#skills" data-target="skills">04</a>
+    <a href="#projects" data-target="projects">05</a>
+    <a href="#contact" data-target="contact">06</a>
+  </aside>
+
+  <main>
+    <!-- 01 HERO -->
+    <section id="top" class="hero" data-section>
+      <div class="hero__bgword" aria-hidden="true">PORTFOLIO</div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="hero__hello reveal">Hello, I'm</p>
+          <h1 class="hero__name reveal">
+            <span>Harshavardhan</span>
+            <span class="outline">Talakanti</span>
+          </h1>
+          <p class="hero__role reveal">Generative AI Engineer <i>/</i> Computer Vision <i>/</i> RAG</p>
+          <p class="hero__blurb reveal">Building personalization, recommendation and computer vision applications, and keeping AI features reliable in production.</p>
+          <div class="hero__cta reveal">
+            <a class="btn" href="#projects">See my work</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/harshavardhan-talakanti" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          </div>
+        </div>
+
+        <!-- Visual: monogram placeholder. If assets/photo.png exists, script.js swaps it in. -->
+        <div class="hero__visual reveal">
+          <div class="orb" aria-hidden="true"></div>
+          <div class="monogram" id="monogram" aria-hidden="true">HT</div>
+          <img id="photo" class="photo" alt="Harshavardhan Talakanti" hidden>
+          <!-- Floating chips: each has its own float delay/speed via CSS variables -->
+          <span class="chip" style="--x:-6%;--y:12%;--d:0s;--s:6s">RAG</span>
+          <span class="chip" style="--x:78%;--y:4%;--d:-1.5s;--s:7s">CV</span>
+          <span class="chip" style="--x:90%;--y:46%;--d:-3s;--s:5.5s">FastAPI</span>
+          <span class="chip" style="--x:-10%;--y:62%;--d:-2s;--s:6.5s">LangGraph</span>
+          <span class="chip" style="--x:60%;--y:88%;--d:-4s;--s:7.5s">Python</span>
+          <span class="chip" style="--x:14%;--y:92%;--d:-.7s;--s:5.8s">OpenCV</span>
+        </div>
+      </div>
+      <a class="scroll" href="#about" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- 02 ABOUT -->
+    <section id="about" class="section" data-section>
+      <div class="section__bgword" aria-hidden="true">ABOUT</div>
+      <p class="eyebrow reveal">02 / About</p>
+      <h2 class="title reveal">Who <span class="outline">I am</span></h2>
+      <p class="about reveal">Generative AI engineer building personalization, recommendation, and computer vision applications. Currently contributing to AI-powered style visualization at Stitch Fix; previously built AR virtual try-on at Lenskart and recommendation systems at Walmart. I develop Python backend services and data pipelines, and I work on model evaluation, monitoring, and iteration so AI features stay reliable in production. My tools include RAG, prompt engineering, LangChain, computer vision (OpenCV, MediaPipe, pose estimation), and cloud deployment. I am looking for Generative AI and AI Engineer roles, including entry-level AI safety work focused on evaluation and red-teaming.</p>
+      <p class="reveal about__loc">SF Bay Area</p>
+    </section>
+
+    <!-- 03 EXPERIENCE -->
+    <section id="experience" class="section" data-section>
+      <div class="section__bgword" aria-hidden="true">WORK</div>
+      <p class="eyebrow reveal">03 / Experience</p>
+      <h2 class="title reveal">Where I've <span class="outline">worked</span></h2>
+
+      <ol class="timeline">
+        <li class="tl reveal">
+          <span class="tl__date">Jan 2025 &ndash; Present</span>
+          <h3>Generative AI Engineer <small>(hybrid contract)</small></h3>
+          <p>Stitch Fix, San Francisco</p>
+        </li>
+        <li class="tl reveal">
+          <span class="tl__date">Jun &ndash; Dec 2024</span>
+          <h3>AI Engineer <small>(hybrid contract)</small></h3>
+          <p>Walmart</p>
+        </li>
+        <li class="tl reveal">
+          <span class="tl__date">Jul 2019 &ndash; May 2022</span>
+          <h3>Software Engineer</h3>
+          <p>Lenskart, Bangalore &middot; AR virtual try-on, computer vision</p>
+        </li>
+      </ol>
+
+      <h3 class="subhead reveal">Education</h3>
+      <div class="edu">
+        <div class="edu__card reveal">
+          <span class="tl__date">Jan 2022 &ndash; Apr 2024</span>
+          <h3>MS, Information Technology and Management</h3>
+          <p>Webster University</p>
+        </div>
+        <div class="edu__card reveal">
+          <span class="tl__date">2015 &ndash; 2019</span>
+          <h3>BE, Electronics and Communication Engineering</h3>
+          <p>Sathyabama</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 SKILLS -->
+    <section id="skills" class="section" data-section>
+      <div class="section__bgword" aria-hidden="true">SKILLS</div>
+      <p class="eyebrow reveal">04 / Skills</p>
+      <h2 class="title reveal">Tools I <span class="outline">use</span></h2>
+      <ul class="tags">
+        <li class="reveal">Python</li>
+        <li class="reveal">C++</li>
+        <li class="reveal">SQL</li>
+        <li class="reveal">RAG</li>
+        <li class="reveal">LangChain / LangGraph</li>
+        <li class="reveal">LlamaIndex</li>
+        <li class="reveal">PyTorch</li>
+        <li class="reveal">FastAPI</li>
+        <li class="reveal">OpenCV</li>
+        <li class="reveal">MediaPipe</li>
+        <li class="reveal">Vector databases</li>
+        <li class="reveal">AWS / Azure</li>
+        <li class="reveal">Docker / Kubernetes</li>
+      </ul>
+    </section>
+
+    <!-- 05 PROJECTS -->
+    <section id="projects" class="section" data-section>
+      <div class="section__bgword" aria-hidden="true">BUILDS</div>
+      <p class="eyebrow reveal">05 / Projects</p>
+      <h2 class="title reveal">Things I'm <span class="outline">building</span></h2>
+
+      <div class="cards">
+        <article class="card card--main reveal">
+          <span class="badge">Personal project</span>
+          <h3>rag-qa-eval</h3>
+          <p>RAG question-answering app for a synthetic retail/eyewear shopping assistant, with an evaluation harness. Built with FastAPI, LangGraph, Chroma and local embeddings.</p>
+          <ul class="metrics" aria-label="Evaluation results on 26 hand-written questions">
+            <li><b>0.96</b><span>hit@1</span></li>
+            <li><b>1.0</b><span>hit@3</span></li>
+            <li><b>0.98</b><span>MRR</span></li>
+          </ul>
+          <p class="note">Measured on 26 hand-written questions (small synthetic set). LLM-judge scoring not yet run.</p>
+          <a class="link" href="https://github.com/harshavardhan-talakanti/rag-qa-eval" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+        </article>
+
+        <article class="card card--planned reveal">
+          <span class="badge badge--planned">Planned &middot; not built yet</span>
+          <h3>Computer vision virtual try-on demo</h3>
+          <p>A demo building on my AR try-on and computer vision experience.</p>
+        </article>
+
+        <article class="card card--planned reveal">
+          <span class="badge badge--planned">Planned &middot; not built yet</span>
+          <h3>LangGraph tool-calling agent</h3>
+          <p>An agent that decides which tools to call to answer a request.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 CONTACT -->
+    <section id="contact" class="section section--contact" data-section>
+      <div class="section__bgword" aria-hidden="true">HELLO</div>
+      <p class="eyebrow reveal">06 / Contact</p>
+      <h2 class="title title--xl reveal">Let's <span class="outline">talk</span></h2>
+      <p class="reveal contact__p">The best way to reach me is LinkedIn.</p>
+      <div class="hero__cta reveal">
+        <a class="btn" href="https://www.linkedin.com/in/harshavardhan-talakanti" target="_blank" rel="noopener">Message me on LinkedIn &#8599;</a>
+        <a class="btn btn--ghost" href="https://github.com/harshavardhan-talakanti" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>&copy; 2026 Harshavardhan Talakanti</span>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
