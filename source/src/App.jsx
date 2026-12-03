@@ -63,7 +63,7 @@ export default function App() {
           <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-14 pl-10 sm:px-8 sm:pl-16 lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
             <m.div initial={ready ? { opacity: 0, y: 30 } : false} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }} className="order-2 min-w-0 lg:order-1">
               <p className="eyebrow">Based in {person.location}</p>
-              <h1 className="display mt-4 text-[clamp(3rem,12vw,4.6rem)] sm:text-[clamp(4.4rem,10vw,7rem)] lg:text-[clamp(4rem,5.8vw,6.6rem)]">Harshavardhan<br /><span className="text-brand">Talakanti</span></h1>
+              <h1 className="display mt-4 text-[clamp(3rem,12vw,4.6rem)] sm:text-[clamp(4.4rem,10vw,7rem)] lg:text-[clamp(4rem,5.8vw,6.6rem)]">Harshavardhan{' '}<br /><span className="text-brand">Talakanti</span></h1>
               <p className="display mt-5 text-[clamp(1.6rem,4.2vw,3rem)] text-white">{person.role}</p>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">{person.line}</p>
               <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
