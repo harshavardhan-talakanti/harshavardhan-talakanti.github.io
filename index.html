@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harshavardhan Talakanti — Generative AI Engineer</title>
+<meta name="description" content="Portfolio of Harshavardhan Talakanti, Generative AI Engineer in Fremont, CA: a slow, stylised golden-hour fly-through of a toy San Francisco.">
+<meta name="theme-color" content="#f79a62">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e0245e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='white'%3EHT%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var d = document.documentElement, q = location.search, simple = /[?&]simple\b/.test(q), forced = /[?&]scene\b/.test(q);
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, gl = false;
+  try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+  d.className = 'js ' + ((simple || (reduced && !forced) || !gl) ? 'simple' : 'scene');
+})();
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/jsm/" } }</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="wipe" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<div id="loader" role="status" aria-live="polite"><div><p class="eyebrow">Harshavardhan Talakanti</p><p class="big" id="loaderPct">0%</p><div class="bar"><i id="loaderBar"></i></div><p id="loaderLabel">Building San Francisco…</p><button id="loaderSkip" class="pill" type="button">Skip to the simple version</button></div></div>
+
+<nav class="hud" id="hud" aria-label="Scenes">
+  <div class="hud__row">
+    <button class="pill" id="prev" type="button" aria-label="Previous scene">‹</button>
+    <p class="hud__now" id="now" aria-live="polite"><span id="nowNo">1</span><span class="dim">/8</span> <b id="nowName">Hero</b></p>
+    <button class="pill" id="next" type="button" aria-label="Next scene">›</button>
+    <span class="hud__sp"></span>
+    <button class="pill" id="soundBtn" type="button" aria-pressed="false">Sound: off</button>
+    <button class="pill" id="qualBtn" type="button">Quality: High</button>
+    <button class="pill" id="modeBtn" type="button">Simple version</button>
+  </div>
+  <ol class="dots" id="dots"></ol>
+</nav>
+<div id="labels" aria-hidden="false"></div>
+<p class="toast" id="toast" hidden></p>
+
+<main id="content">
+  <section class="sc" id="s-hero" data-i="0" aria-labelledby="t-hero">
+    <div class="wrap wrap--hero"><div class="panel panel--hero">
+      <h1 id="t-hero">Harshavardhan Talakanti</h1>
+      <p class="role">Generative AI Engineer — Fremont, CA</p>
+      <p class="hint">Scroll, swipe or use the arrow keys</p>
+    </div></div>
+  </section>
+
+  <section class="sc sc--quiet" id="s-ride" data-i="1" aria-label="Scooter journey">
+    <div class="wrap"></div>
+  </section>
+
+  <section class="sc" id="s-about" data-i="2" aria-labelledby="t-about">
+    <div class="wrap wrap--end"><div class="panel panel--about">
+      <p class="eyebrow">About me</p>
+      <h2 id="t-about" class="sr-only-scene">About me</h2>
+      <p class="lead">Generative AI Engineer with 4 years building production-grade LLM and computer vision applications — RAG, agents, and personalization systems. I design and ship reliable, high-quality AI applications.</p>
+    </div></div>
+  </section>
+
+  <section class="sc sc--quiet" id="s-ascent" data-i="3" aria-label="Ascent">
+    <div class="wrap"></div>
+  </section>
+
+  <section class="sc" id="s-work" data-i="4" aria-labelledby="t-work">
+    <div class="wrap wrap--end"><div class="panel panel--work">
+      <p class="eyebrow">Projects</p>
+      <h2 id="t-work" class="sr-only-scene">Projects</h2>
+      <ol class="cards" id="cards">
+        <li class="card" data-card="0"><span class="no">01</span><h3>Stitch Fix: AI Personalization &amp; Style Visualization</h3><p class="when">Jan 2025–Present</p>
+          <p>Python services and data pipelines for AI-powered personalization; evaluation, monitoring and iteration of generative models; optimized backend performance and cost for variable AI workloads.</p></li>
+        <li class="card" data-card="1"><span class="no">02</span><h3>Walmart: Product Recommendation ML</h3><p class="when">Jun–Dec 2024</p>
+          <p>ML models for product recommendations and personalization; data pipelines and feature engineering; model evaluation, A/B testing, monitoring and logging.</p></li>
+        <li class="card" data-card="2"><span class="no">03</span><h3>Lenskart: AR Virtual Try-On</h3><p class="when">Jul 2019–May 2022</p>
+          <p>Computer-vision pipelines — face detection, facial-landmark tracking, pose estimation — to align eyeglass frames on users' faces in real time on mobile.</p></li>
+      </ol>
+    </div></div>
+  </section>
+
+  <section class="sc" id="s-skills" data-i="5" aria-labelledby="t-skills">
+    <div class="wrap wrap--end"><div class="panel panel--skills">
+      <p class="eyebrow">Skills</p>
+      <h2 id="t-skills" class="sr-only-scene">Skills</h2>
+      <ul class="skills" id="skillList">
+        <li>RAG &amp; Retrieval</li><li>Prompt Engineering</li><li>LangGraph Agents &amp; Tool Calling</li>
+        <li>LLM Evaluation — RAGAS, LLM-as-Judge, LangSmith</li><li>Computer Vision — OpenCV, MediaPipe, Pose Estimation, Face Landmarks</li>
+        <li>Python, C++, SQL, FastAPI</li><li>Models — GPT-4o, Claude 3.5, Llama 3, Mistral, Gemini</li>
+        <li>Frameworks — LangChain, LlamaIndex, Hugging Face Transformers, PyTorch</li>
+        <li>Vector Search — Pinecone, Chroma, FAISS, Hybrid Search, Embeddings</li><li>Cloud &amp; DevOps — AWS, Azure, Docker, Kubernetes, CI/CD</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="sc" id="s-exp" data-i="6" aria-labelledby="t-exp">
+    <div class="wrap wrap--right"><div class="panel panel--exp">
+      <p class="eyebrow">Experience &amp; education</p>
+      <h2 id="t-exp" class="sr-only-scene">Experience &amp; education</h2>
+      <h3 class="sub">Experience</h3>
+      <ol class="timeline">
+        <li><b>Stitch Fix</b> — Generative AI Engineer (Hybrid Contract)<br><span>San Francisco, CA · Jan 2025–Present</span></li>
+        <li><b>Walmart</b> — AI Engineer (Hybrid Contract)<br><span>Bentonville, AR · Jun 2024–Dec 2024</span></li>
+        <li><b>Lenskart</b> — Software Engineer<br><span>Bangalore, India · Jul 2019–May 2022</span></li>
+      </ol>
+      <h3 class="sub">Education</h3>
+      <ol class="timeline">
+        <li><b>MS Information Technology and Management</b><br><span>Webster University · Jan 2022–Apr 2024</span></li>
+        <li><b>BE Electronics and Communications Engineering</b><br><span>Sathyabama University, Chennai · 2015–2019</span></li>
+      </ol>
+    </div></div>
+  </section>
+
+  <section class="sc" id="s-contact" data-i="7" aria-labelledby="t-contact">
+    <div class="wrap wrap--end"><div class="panel panel--contact">
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="t-contact">LET'S WORK TOGETHER</h2>
+      <dl class="contact">
+        <div><dt>Email</dt><dd><a id="cEmail" href="mailto:harshareddy2298@gmail.com">harshareddy2298@gmail.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a id="cPhone" href="tel:+15109368174">+1 (510) 936-8174</a></dd></div>
+        <div><dt>LinkedIn</dt><dd id="cLinkedin"><span class="ph">[YOUR LINKEDIN URL] — placeholder, not added yet</span></dd></div>
+        <div><dt>GitHub</dt><dd><a id="cGithub" href="https://github.com/harshavardhan-talakanti" rel="noopener">github.com/harshavardhan-talakanti</a></dd></div>
+      </dl>
+      <p><span id="cResume" class="btn btn--off" role="link" aria-disabled="true">Resume coming soon</span></p>
+    </div></div>
+  </section>
+</main>
+<footer class="foot"><p>Thank you for visiting</p></footer>
+
+<noscript><style>#loader{display:none!important}</style></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
