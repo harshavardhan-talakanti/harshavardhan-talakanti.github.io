@@ -5,20 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Harshavardhan Talakanti | Generative AI Engineer</title>
   <meta name="description" content="Portfolio of Harshavardhan Talakanti, a Generative AI Engineer building production LLM and computer vision applications: RAG, agents and personalization.">
-  <meta name="theme-color" content="#f6f3ee">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23f6f3ee'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle' fill='%231f3a5f' font-family='Georgia,serif'%3EHT%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a1226">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a1226'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle' fill='%23ff9a3c' font-family='Georgia,serif'%3EHT%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="vendor/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <!-- Decide the mode before first paint. "scene" = calm 3D landscape behind the page. "simple" = plain page,
        used for reduced motion, ?simple, or when WebGL fails (main.js switches then). No JS: neither class, plain page. -->
   <script>(function(){var d=document.documentElement,q=location.search,r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;d.classList.add('js');d.classList.add((q.indexOf('simple')<0&&(!r||q.indexOf('scene')>=0))?'scene':'simple');})();</script>
-  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/jsm/" } }</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- The calm 3D landscape (decorative). Everything you read is the HTML below, never the canvas. -->
   <div id="canvasHost" aria-hidden="true"></div>
+
+  <!-- Loading screen (scene mode only): real progress while the sky and the city are prepared -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <p class="loader__eyebrow">Loading the drive</p>
+      <p class="loader__name">Harshavardhan Talakanti</p>
+      <div class="loader__bar" aria-hidden="true"><i id="loaderBar"></i></div>
+      <p class="loader__line"><span id="loaderLabel">Starting</span> <b id="loaderPct">0%</b></p>
+      <button type="button" class="btn btn--ghost" id="loaderSkip">Skip to simple version</button>
+    </div>
+  </div>
 
   <header class="nav" id="nav">
     <div class="nav__row">
@@ -31,14 +42,15 @@
         <a href="#education" data-sec="education">Education</a>
         <a href="#contact" data-sec="contact">Contact</a>
       </nav>
-      <button type="button" class="nav__scene" id="sceneBtn" aria-pressed="true" aria-label="Toggle the 3D landscape background" hidden>Scene: on</button>
+      <button type="button" class="nav__scene" id="qualBtn" aria-label="Graphics quality" hidden>Quality: High</button>
+      <button type="button" class="nav__scene" id="sceneBtn" aria-pressed="true" aria-label="Switch between the cinematic scene and the simple version" hidden>Simple version</button>
     </div>
     <div class="nav__progress" id="progress" aria-hidden="true"></div>
   </header>
 
   <main id="main" tabindex="-1">
 
-    <section id="hero" class="stop stop--hero" aria-labelledby="hero-title" data-i="0">
+    <section id="hero" data-side="bottom-left" class="stop stop--hero" aria-labelledby="hero-title" data-i="0">
       <div class="hero">
         <p class="eyebrow reveal">Welcome to my world</p>
         <h1 id="hero-title" class="reveal">Harshavardhan Talakanti</h1>
@@ -51,7 +63,7 @@
       <a class="scrollcue" href="#about" aria-label="Scroll to About"><span>Scroll</span><i aria-hidden="true"></i></a>
     </section>
 
-    <section id="about" class="stop" aria-labelledby="about-title" data-i="1">
+    <section id="about" data-side="right" class="stop" aria-labelledby="about-title" data-i="1">
       <div class="sheet sheet--narrow reveal">
         <p class="eyebrow">01 &middot; About</p>
         <h2 id="about-title">About me</h2>
@@ -59,7 +71,7 @@
       </div>
     </section>
 
-    <section id="skills" class="stop" aria-labelledby="skills-title" data-i="2">
+    <section id="skills" data-side="left" class="stop" aria-labelledby="skills-title" data-i="2">
       <div class="sheet sheet--wide reveal">
         <p class="eyebrow">02 &middot; Skills</p>
         <h2 id="skills-title">Skills</h2>
@@ -78,7 +90,7 @@
       </div>
     </section>
 
-    <section id="projects" class="stop" aria-labelledby="projects-title" data-i="3">
+    <section id="projects" data-side="bottom" class="stop" aria-labelledby="projects-title" data-i="3">
       <div class="sheet sheet--wide reveal">
         <p class="eyebrow">03 &middot; Projects &amp; work</p>
         <h2 id="projects-title">Projects &amp; work</h2>
@@ -141,7 +153,7 @@
       </div>
     </section>
 
-    <section id="experience" class="stop" aria-labelledby="exp-title" data-i="4">
+    <section id="experience" data-side="right" class="stop" aria-labelledby="exp-title" data-i="4">
       <div class="sheet sheet--mid reveal">
         <p class="eyebrow">04 &middot; Experience</p>
         <h2 id="exp-title">Experience</h2>
@@ -153,7 +165,7 @@
       </div>
     </section>
 
-    <section id="education" class="stop" aria-labelledby="edu-title" data-i="5">
+    <section id="education" data-side="left" class="stop" aria-labelledby="edu-title" data-i="5">
       <div class="sheet sheet--mid reveal">
         <p class="eyebrow">05 &middot; Education</p>
         <h2 id="edu-title">Education</h2>
@@ -164,7 +176,7 @@
       </div>
     </section>
 
-    <section id="contact" class="stop" aria-labelledby="contact-title" data-i="6">
+    <section id="contact" data-side="right" class="stop" aria-labelledby="contact-title" data-i="6">
       <div class="sheet sheet--narrow reveal">
         <p class="eyebrow">06 &middot; Contact</p>
         <h2 id="contact-title" class="contact__title">Open to work &mdash; recruiters welcome</h2>
@@ -182,6 +194,8 @@
 
   </main>
 
+  <nav class="dots" id="dots" aria-label="Jump to a stop"></nav>
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
   <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
   <script type="module" src="js/main.js"></script>
 </body>

@@ -1,42 +1,40 @@
-# Harshavardhan Talakanti: portfolio
+# Harshavardhan Talakanti – portfolio
 
-A calm, readable portfolio built with plain HTML, CSS and JavaScript, plus [Three.js](https://threejs.org) (pinned r160, vendored in `vendor/`) for an optional 3D background. No build step, no trackers, no CDN: the fonts are self-hosted too. GitHub Pages serves the files as they are.
+Live: https://harshavardhan-talakanti.github.io/
 
-Live: https://harshavardhan-talakanti.github.io
+A one-page portfolio (hero, about, skills, projects, experience, education, contact) with an optional cinematic 3D background: a drive down a wet coastal city street from golden hour to dusk. Each section is a stop on the drive and the camera moves as you scroll.
 
-## How this works (plain words)
+**To be honest about what this is:** it is a browser scene built with Three.js, not a game engine, and it does not look like a AAA game. It uses simple procedural shapes (boxes, extrusions, instanced meshes) with good lighting, reflections and post-processing to feel cinematic. I do not claim GTA-level quality.
 
-**It is a normal, scrolling web page first.** `index.html` holds seven sections (Welcome, About, Skills, Projects, Experience, Education, Contact) as ordinary HTML text. Nothing you read is drawn inside the 3D canvas, so the text can never be hidden by the scene. Links, the phone number and the email are real `<a>` links.
+## How it works (plain words)
 
-**The look (`style.css`).** One warm off-white "paper" colour, deep charcoal text and a single muted navy accent. Headlines use the serif font Newsreader, body text uses Inter; both are in `vendor/fonts/` (SIL Open Font Licence). Text panels ("sheets") are almost opaque so contrast stays high on top of the scene. The top bar is always visible, highlights the section you are in and has a thin progress line. On phones the links become a swipeable row.
+- **The page is normal HTML.** All the text lives in ordinary HTML panels with solid dark backgrounds, so it is always readable, searchable and accessible. The 3D scene is a canvas fixed behind the page.
+- **Scroll drives the camera.** `js/main.js` turns the scroll position into a number from 0 to 6 (which stop you are at). `js/scene.js` moves the camera along a smooth path through seven preset camera positions, and the car drives forward with it. The same number sets the time of day: lights, neon and windows turn on as it gets darker.
+- **The sky** is a real sunset photo-panorama (an HDRI from Poly Haven). It is drawn as the background and also used to light and reflect in every material (image-based lighting).
+- **The world** (`js/world.js`) is generated in code: a curved road, sidewalks, beach and sea, merged building blocks with window textures drawn on a canvas, palm trees, street lamps, neon signs, a pier, an observatory dome, the teal car and oncoming traffic. Nothing is downloaded except the sky image.
+- **Wet road reflections** use a planar mirror (Three.js `Reflector`) blended in only where a noise mask says there are puddles, plus a glossy roughness drop in the same puddles.
+- **The look** comes from post-processing: bloom on bright neon and lights, a light-shaft and lens-flare pass around the sun, ACES tone mapping, a teal/orange colour grade, vignette, film grain and anti-aliasing.
+- **Performance.** The scene code and the 1 MB sky image only load when the 3D version starts, behind a loading screen with progress. It measures frame rate and drops to the Low preset (no mirror reflections or light shafts, lower resolution) if it runs slowly. A Quality button switches manually. Phones start on Low.
+- **Fallbacks.** If WebGL 2 is missing, if the visitor prefers reduced motion, or if the URL has `?simple`, the clean readable page is shown instead. The "Simple version" button switches at any time. With JavaScript off, the content is still a normal page.
+- **Controls:** scroll, swipe, the nav, the side dots, or the left/right arrow keys.
 
-**The calm 3D scene (`js/scene.js`).** Behind the page is a slowly "breathing" topographic map: a large grid whose height is a few smooth sine waves, drawn by a small shader as thin navy contour lines on paper, fading into the paper colour at the horizon. Seven small ring markers sit along a thin path, one per section. As you scroll, the camera glides along that path (`js/main.js` turns the scroll position into a number from 0 to 6 and the scene eases the camera toward it). The mouse nudges the camera very slightly. Motion is slow and small on purpose.
-
-**Scene toggle.** The "Scene: on/off" button in the top bar turns the 3D background off (a plain paper page) or on again.
-
-**Simple version and fallbacks.** The page decides its mode before first paint. You get the plain page (same content, no canvas) if you have "reduce motion" turned on, if the URL has `?simple`, or if WebGL is not available (the script detects that and switches itself, and hides the toggle). With JavaScript off you also get the plain page. Add `?scene` to the URL to force the scene even with reduce-motion on (it then renders without animation).
-
-**Gentle reveals.** Sections fade up a few pixels as they scroll into view (an `IntersectionObserver`). This is skipped for reduced motion, and a timer makes sure nothing stays hidden.
+URL options: `?simple` (no 3D), `?scene` (force 3D), `?q=low` or `?q=high`.
 
 ## Files
 
-| File | What it is |
-| --- | --- |
-| `index.html` | All the content (real HTML text) and the nav |
-| `style.css` | The whole look, for both the scene and the plain page |
-| `js/main.js` | Nav highlight, progress line, reveals, scene on/off, fallback |
-| `js/scene.js` | The contour-map landscape, markers and camera path |
-| `vendor/three.module.min.js` | Three.js r160 (MIT licence in `vendor/THREE-LICENSE.txt`) |
-| `vendor/fonts/` | Newsreader and Inter (woff2) with licence notes |
+- `index.html`, `style.css`, `js/main.js` – page, styling, scroll/nav behaviour.
+- `js/scene.js` – renderer, sky and lighting, camera path, post-processing, quality control.
+- `js/world.js`, `js/textures.js` – the procedural city, car and canvas textures.
+- `vendor/` – Three.js and the few Three.js add-on modules used (post-processing, Reflector, RGBELoader), plus self-hosted fonts. No CDN, no build step.
+- `assets/sky.hdr` – the sky panorama.
 
-## Edit and preview locally
+## Credits and licences
 
-Run `python3 -m http.server` in this folder and open http://localhost:8000 (modules need a server; double-clicking `index.html` will not work).
+- **Three.js** r160 – MIT licence (`vendor/THREE-LICENSE.txt`).
+- **Sky HDRI** – "Industrial Sunset 02 (Puresky)" from Poly Haven, CC0 (public domain). Sky edits by Jarod Guest, original photography by Sergej Majboroda. https://polyhaven.com/
+- **Fonts** – Newsreader and Inter, SIL Open Font License 1.1, self-hosted (`vendor/fonts/README.txt`).
+- No other third-party models or textures; everything else is generated in code.
 
-## Update the live site
+## Not verified
 
-```
-git add -A
-git commit -m "Describe your change"
-git push
-```
+Tested in headless Chrome with software WebGL only. Not tested: real GPU frame rate, real touch devices, Safari, Firefox.
