@@ -1,0 +1,21 @@
+@font-face { font-family: 'Anton'; src: url('./anton.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { @apply bg-ink text-white antialiased; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+  ::selection { background: #FF5C1F; color: #0A0A0A; }
+  :focus-visible { outline: 3px solid #FF5C1F; outline-offset: 3px; border-radius: 4px; }
+}
+@layer components {
+  .display { @apply font-display uppercase leading-[0.92] tracking-tight; }
+  .eyebrow { @apply font-semibold uppercase tracking-[0.22em] text-brand text-xs sm:text-sm; }
+  .outline-text { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+  .btn { @apply inline-flex items-center justify-center rounded-full px-7 py-3.5 font-semibold uppercase tracking-wider text-sm transition-transform duration-200; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
